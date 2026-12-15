@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сайт-визитка Черного Романа, студента и начинающего веб-разработчика. Учебный опыт, стек и два проекта.">
+  <meta name="theme-color" content="#050505">
+  <title>Черный Роман — веб-разработчик</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('roman-theme');
+      const theme = savedTheme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Черный Роман — наверх">
+      <span class="brand-mark">ЧР</span>
+      <span class="brand-caption">web / 2026</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Стек</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false">
+        <span class="theme-track" aria-hidden="true"><span class="theme-dot"></span></span>
+        <span class="theme-label">Темно</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav aria-label="Мобильная навигация">
+      <a href="#about"><span>01</span>Обо мне</a>
+      <a href="#skills"><span>02</span>Стек</a>
+      <a href="#projects"><span>03</span>Проекты</a>
+      <a href="#contacts"><span>04</span>Контакты</a>
+    </nav>
+    <p>Черный Роман · ИСиП-23-9-2</p>
+  </div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="garland" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="hero-grid page-shell">
+        <div class="hero-copy">
+          <p class="overline"><span></span> Сайт-визитка · ИСиП-23-9-2</p>
+          <h1 id="hero-title"><span>Черный</span><span class="outline-name">Роман</span></h1>
+          <p class="hero-intro">Студент и начинающий веб-разработчик. Делаю учебные проекты на HTML, CSS и JavaScript, разбираюсь с backend и постепенно собираю собственный стек.</p>
+          <a class="primary-link" href="#projects">Смотреть проекты <span aria-hidden="true">↘</span></a>
+        </div>
+
+        <div class="hero-side">
+          <div class="orbit-badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="orbit" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"></path></defs>
+              <text><textPath href="#orbit">HTML · CSS · JS · GIT · DOCKER · WEB · </textPath></text>
+            </svg>
+            <span>ЧР</span>
+          </div>
+          <div class="future-note">
+            <span class="note-label">Кем себя вижу в будущем</span>
+            <p>Скорее всего стану системным администратором на какой-то период времени</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom page-shell">
+        <div class="goal-sticker">
+          <span>Краткая цель</span>
+          <strong>Отучиться и откосить от армии</strong>
+        </div>
+        <p class="snow-hint">Двигай курсор — снег отреагирует</p>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Прокрутить к разделу обо мне"><span></span>листай</a>
+    </section>
+
+    <section class="about section-space" id="about" aria-labelledby="about-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <h2 id="about-title">Обо мне</h2>
+          <span class="heading-line" aria-hidden="true"></span>
+        </div>
+        <div class="about-grid">
+          <div class="about-lead">
+            <p class="overline">Учебный опыт</p>
+            <p class="big-statement">Легче всего зашли <em>HTML, CSS и JS.</em> На них и держится мой текущий фундамент.</p>
+          </div>
+          <div class="interest-note torn-paper">
+            <span class="tape" aria-hidden="true"></span>
+            <h3>Что вызывает наибольший интерес</h3>
+            <p>«Скорее всего архитектура, а вообще меня ничто так сильно не зацепило»</p>
+            <span class="hand-note">пока честно</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills section-space" id="skills" aria-labelledby="skills-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <h2 id="skills-title">Мой стек</h2>
+          <span class="heading-line" aria-hidden="true"></span>
+        </div>
+        <div class="skills-topline">
+          <p>Без процентов и выдуманного сениорства — только то, с чем реально работал.</p>
+          <div class="filters" role="group" aria-label="Фильтр технологий">
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter" data-filter="frontend" aria-pressed="false">Frontend</button>
+            <button type="button" class="filter" data-filter="backend" aria-pressed="false">Backend и БД</button>
+            <button type="button" class="filter" data-filter="tools" aria-pressed="false">Инструменты</button>
+          </div>
+        </div>
+        <div class="skill-list" aria-live="polite">
+          <article class="skill-row" data-category="frontend">
+            <span class="skill-index">01</span><h3>Frontend</h3><p>делал учебные лабы</p><span class="skill-mark">HTML / CSS / JS</span>
+          </article>
+          <article class="skill-row" data-category="backend">
+            <span class="skill-index">02</span><h3>Backend</h3><p>делал учебные лабы, ну и сам могу сделать БД-шку, если постараюсь</p><span class="skill-mark">учусь</span>
+          </article>
+          <article class="skill-row" data-category="backend">
+            <span class="skill-index">03</span><h3>Базы данных</h3><p>то же, что и backend</p><span class="skill-mark">если постараюсь</span>
+          </article>
+          <article class="skill-row" data-category="tools">
+            <span class="skill-index">04</span><h3>Git</h3><p>уверенно умею заливать и использовать</p><span class="skill-mark">уверенно</span>
+          </article>
+          <article class="skill-row" data-category="tools">
+            <span class="skill-index">05</span><h3>Docker</h3><p>мало им пользовался... Но он в принципе удобный</p><span class="skill-mark">база</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section-space" id="projects" aria-labelledby="projects-title">
+      <div class="page-shell">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <h2 id="projects-title">Два проекта.<br>Две истории.</h2>
+          <span class="heading-line" aria-hidden="true"></span>
+        </div>
+
+        <article class="project project-first">
+          <div class="project-visual">
+            <button class="image-button project-open" type="button" data-project="mosvolonter" aria-label="Открыть подробности проекта Мосволонтёр">
+              <span class="image-frame"><img src="./assets/images/mosvolonter.png" alt="Макет главной страницы проекта Мосволонтёр" width="775" height="805" loading="lazy"></span>
+              <span class="view-label">смотреть ближе ↗</span>
+            </button>
+          </div>
+          <div class="project-copy">
+            <span class="project-status">Заброшен на уровне макета</span>
+            <h3>Мосволонтёр</h3>
+            <p>Проект ресурсного центра добровольчества. До разработки не дошёл, но визуальное направление и главная страница были спроектированы.</p>
+            <button class="text-button project-open" type="button" data-project="mosvolonter">История проекта <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project project-second">
+          <div class="project-visual">
+            <button class="image-button project-open" type="button" data-project="nefor" aria-label="Открыть подробности проекта Nefor Zone">
+              <span class="image-frame"><img src="./assets/images/nefor-zone.png" alt="Главная страница игрового магазина Nefor Zone" width="819" height="861" loading="lazy"></span>
+              <span class="view-label">смотреть ближе ↗</span>
+            </button>
+          </div>
+          <div class="project-copy">
+            <span class="project-status">PHP · исходники потерял</span>
+            <h3>Nefor Zone</h3>
+            <p>Сайт для первого курсового был написан на PHP и готов к защите. Правда, на защите по большей части просили не сам сайт, а диаграммы и картинки.</p>
+            <button class="text-button project-open" type="button" data-project="nefor">История проекта <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice section-space" id="practice" aria-labelledby="practice-title">
+      <div class="page-shell practice-grid">
+        <div class="section-heading vertical-heading">
+          <span class="section-number">04</span>
+          <h2 id="practice-title">Планы на<br>практику</h2>
+        </div>
+        <blockquote class="practice-quote torn-paper">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>Во время практики я бы просто хотел <strong>отдохнуть</strong>, и в идеале <strong>закрыть курсач 5</strong>, чтобы уже спокойно уходить в 2027</p>
+          <footer>— план простой, зато честный</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="page-shell">
+        <p class="overline"><span></span> На связи</p>
+        <h2 id="contacts-title">Не стесняйся.<br><span>Пиши.</span></h2>
+        <div class="contact-links">
+          <a href="https://github.com/OptimistRoma" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span><strong>OptimistRoma</strong><i aria-hidden="true">↗</i>
+          </a>
+          <a href="tel:+79952393045">
+            <span>Телефон · MAX</span><strong>+7 995 239-30-45</strong><i aria-hidden="true">↗</i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell">
+      <p>Черный Роман · ИСиП-23-9-2</p>
+      <p>HTML / CSS / JS · без лишнего пафоса</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Закрыть окно">×</button>
+      <div class="dialog-image"><img id="dialog-image" src="./assets/images/mosvolonter.png" alt=""></div>
+      <div class="dialog-copy">
+        <span class="project-status" id="dialog-status"></span>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-description"></p>
+        <p class="dialog-note" id="dialog-note"></p>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
